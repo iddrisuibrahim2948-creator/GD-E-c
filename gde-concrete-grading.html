@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GD&E Concrete & Grading LLC | Woodland, Alabama</title>
+<meta name="description" content="Veteran and first responder-owned concrete, grading, excavation, and land clearing serving Woodland, AL and Northeast Alabama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#161a13;
+    --asphalt-2:#20261b;
+    --limestone:#e7e6d9;
+    --limestone-2:#f4f3e9;
+    --rust:#3c5228;
+    --rust-light:#5b7a3c;
+    --amber:#c7a233;
+    --steel:#6d715e;
+    --steel-line: rgba(231,230,217,0.15);
+    --ink:#14150f;
+    --radius: 2px;
+    --max: 1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--limestone-2);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.05;
+    font-weight:600;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.04em;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--rust); display:inline-block;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:15px 26px;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--rust); color:var(--limestone-2);}
+  .btn-primary:hover{background:var(--rust-light);}
+  .btn-ghost{border-color:rgba(231,226,212,0.35); color:var(--limestone-2);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+  .btn-dark{border-color:var(--ink); color:var(--ink);}
+  .btn-dark:hover{background:var(--ink); color:var(--limestone-2);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(27,26,23,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--steel-line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .logo{
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:20px;
+    color:var(--limestone-2); text-decoration:none; letter-spacing:0.03em;
+    display:flex; align-items:center; gap:12px; line-height:1;
+  }
+  .logo-text{display:flex; flex-direction:column; line-height:1;}
+  .logo span{font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:500; letter-spacing:0.18em; color:var(--amber); margin-top:4px;}
+  .logo-mark{flex-shrink:0;}
+  .nav-links{display:flex; gap:34px; list-style:none;}
+  .nav-links a{
+    color:var(--limestone); text-decoration:none; font-size:14px;
+    font-weight:500; letter-spacing:0.02em; position:relative; padding:4px 0;
+  }
+  .nav-links a::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--amber); transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:18px;}
+  .nav-phone{color:var(--limestone-2); text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:13px; display:flex; align-items:center; gap:8px;}
+  .menu-btn{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-btn span{width:22px; height:2px; background:var(--limestone-2);}
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .menu-btn{display:flex;}
+    .nav-phone{display:none;}
+  }
+  .nav-links.open{
+    display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0;
+    background:var(--asphalt); padding:22px 28px 28px; gap:20px; border-bottom:1px solid var(--steel-line);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:var(--asphalt); color:var(--limestone-2);
+    padding:110px 0 90px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(transparent, transparent 39px, var(--steel-line) 40px);
+    opacity:.5; pointer-events:none;
+  }
+  .contour-wrap{position:absolute; right:-8%; top:-10%; width:62%; height:120%; opacity:.55; pointer-events:none;}
+  .contour-wrap svg{width:100%; height:100%;}
+  .contour-wrap path{fill:none; stroke:var(--steel); stroke-width:1;}
+  .contour-wrap path.acc{stroke:var(--rust); stroke-width:1.4;}
+
+  .pour-anim{position:absolute; right:6%; top:50%; transform:translateY(-50%); width:200px; z-index:2; pointer-events:none;}
+  .pour-anim svg{width:100%; height:auto; overflow:visible;}
+  .pour-label{font-size:8px; fill:var(--steel); letter-spacing:0.08em;}
+  @keyframes pourStream{ to{ stroke-dashoffset:-150; } }
+  .pour-stream{ animation:pourStream 0.9s linear infinite; }
+  @keyframes pourFill{
+    0%{ y:254px; height:0px; }
+    50%{ y:168px; height:86px; }
+    82%{ y:168px; height:86px; }
+    100%{ y:254px; height:0px; }
+  }
+  .pour-fill{ animation:pourFill 6.5s ease-in-out infinite; }
+  @keyframes pourScreed{
+    0%,52%{ transform:translateX(0); opacity:0; }
+    58%{ opacity:1; }
+    78%{ transform:translateX(136px); opacity:1; }
+    84%,100%{ transform:translateX(136px); opacity:0; }
+  }
+  .pour-screed{ animation:pourScreed 6.5s ease-in-out infinite; transform-box:fill-box; transform-origin:left center; }
+  @media(max-width:960px){ .pour-anim{display:none;} }
+  @media (prefers-reduced-motion: reduce){
+    .pour-stream, .pour-fill, .pour-screed{ animation:none; }
+    .pour-fill{ height:70px; y:184px; }
+  }
+  .hero-inner{position:relative; z-index:2; max-width:700px;}
+  .badge-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px;}
+  .site-badge{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    border:1px solid rgba(231,226,212,0.3); padding:7px 12px; border-radius:2px; color:var(--limestone);
+  }
+  .site-badge b{color:var(--amber); font-weight:600;}
+  .hero h1{font-size:clamp(40px,6.2vw,74px); margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:var(--rust-light);}
+  .hero p.lead{font-size:18px; color:var(--limestone); max-width:520px; margin-bottom:36px; font-weight:400;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .hero-meta{display:flex; gap:40px; flex-wrap:wrap; border-top:1px solid var(--steel-line); padding-top:26px;}
+  .hero-meta div{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--steel);}
+  .hero-meta div b{display:block; color:var(--limestone-2); font-size:14px; font-family:'Inter',sans-serif; font-weight:600; margin-bottom:4px;}
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px);}
+  .section-head p{color:var(--steel); font-size:16px; margin-top:14px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--limestone-2);}
+  .service-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(20,19,16,0.1); border:1px solid rgba(20,19,16,0.1);}
+  @media(max-width:960px){.service-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{background:var(--limestone-2); padding:36px 28px; position:relative; transition:background .25s ease;}
+  .service-card:hover{background:var(--asphalt); color:var(--limestone-2);}
+  .service-card:hover .service-num{color:var(--rust-light);}
+  .service-card:hover p{color:var(--limestone);}
+  .service-num{font-family:'IBM Plex Mono',monospace; color:var(--rust); font-size:13px; display:block; margin-bottom:26px;}
+  .service-card h3{font-size:21px; margin-bottom:12px;}
+  .service-card p{color:var(--steel); font-size:14.5px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--limestone); border-top:1px solid rgba(20,19,16,0.08); border-bottom:1px solid rgba(20,19,16,0.08);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr; gap:44px;}}
+  .about-grid h2{font-size:clamp(28px,4vw,40px); margin-bottom:22px;}
+  .about-grid p{margin-bottom:16px; color:#3a382f; font-size:16px; max-width:520px;}
+  .stamp{
+    width:150px; height:150px; border:2px solid var(--rust); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    transform:rotate(-8deg); position:relative; flex-shrink:0;
+  }
+  .stamp::before{content:""; position:absolute; inset:8px; border:1px dashed var(--rust); border-radius:50%;}
+  .stamp span{font-family:'Oswald',sans-serif; font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--rust); line-height:1.35;}
+  .badges-inline{display:flex; gap:24px; align-items:center; margin-top:30px; flex-wrap:wrap;}
+  .value-list{display:grid; gap:18px; margin-top:6px;}
+  .value-list div{display:flex; gap:14px; align-items:flex-start;}
+  .value-list .dot{width:8px; height:8px; background:var(--rust); margin-top:7px; flex-shrink:0; border-radius:1px;}
+  .value-list b{display:block; font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:14px; letter-spacing:0.03em; margin-bottom:3px;}
+  .value-list span{color:#3a382f; font-size:14.5px;}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--asphalt); color:var(--limestone-2);}
+  .process .section-head p{color:var(--steel);}
+  .process-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--steel-line);}
+  @media(max-width:860px){.process-row{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.process-row{grid-template-columns:1fr;}}
+  .process-step{padding:34px 26px 34px 0; border-right:1px solid var(--steel-line);}
+  .process-row .process-step:last-child{border-right:none;}
+  .process-step .step-num{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:13px; display:block; margin-bottom:18px;}
+  .process-step h3{font-size:17px; margin-bottom:10px;}
+  .process-step p{font-size:14px; color:var(--limestone);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--limestone-2);}
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media(max-width:860px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  .g-tile{
+    aspect-ratio:4/5; border-radius:var(--radius); position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:16px;
+    color:var(--limestone-2);
+  }
+  .g-tile span{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; position:relative; z-index:2;}
+  .g-tile::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%);}
+  .g1{background:repeating-linear-gradient(135deg,#3a3730,#3a3730 12px,#302e28 12px,#302e28 24px);}
+  .g2{background:repeating-linear-gradient(45deg,#8a7b62,#8a7b62 10px,#78694f 10px,#78694f 20px);}
+  .g3{background:repeating-linear-gradient(90deg,#4a4038,#4a4038 8px,#3e352e 8px,#3e352e 16px);}
+  .g4{background:radial-gradient(circle at 30% 20%, #3c5228, #161a13 75%);}
+  .gallery-note{margin-top:20px; font-size:13px; color:var(--steel); font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{background:var(--rust); color:var(--limestone-2); position:relative;}
+  .testimonial .wrap{max-width:820px;}
+  .testimonial blockquote{font-family:'Oswald',sans-serif; font-size:clamp(22px,3.4vw,34px); line-height:1.35; text-transform:none; font-weight:500;}
+  .testimonial cite{display:block; margin-top:26px; font-family:'IBM Plex Mono',monospace; font-style:normal; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; color:rgba(244,241,232,0.85);}
+  .quote-mark{font-family:'Oswald',sans-serif; font-size:70px; color:rgba(244,241,232,0.35); line-height:1; margin-bottom:8px; display:block;}
+
+  /* ---------- SERVICE AREA / CONTACT ---------- */
+  .contact{background:var(--limestone); border-top:1px solid rgba(20,19,16,0.08);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px;}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr; gap:48px;}}
+  .info-list{display:grid; gap:22px; margin-top:30px;}
+  .info-row{display:flex; gap:16px; align-items:flex-start; padding-bottom:20px; border-bottom:1px solid rgba(20,19,16,0.12);}
+  .info-row .k{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); width:100px; flex-shrink:0; padding-top:2px;}
+  .info-row .v{font-size:15px; color:var(--ink);}
+  .info-row a{text-decoration:none; border-bottom:1px solid rgba(20,19,16,0.25);}
+  .info-row a:hover{border-color:var(--rust); color:var(--rust);}
+  .social-row{display:flex; gap:14px; margin-top:26px;}
+  .social-row a{
+    width:42px; height:42px; border:1px solid rgba(20,19,16,0.25); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; color:var(--ink);
+    transition:all .2s ease;
+  }
+  .social-row a:hover{background:var(--rust); border-color:var(--rust); color:var(--limestone-2);}
+
+  form{display:grid; gap:16px; background:var(--limestone-2); padding:34px; border-radius:var(--radius); border:1px solid rgba(20,19,16,0.1);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:520px){.form-row{grid-template-columns:1fr;}}
+  label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--steel); margin-bottom:6px; display:block;}
+  input, select, textarea{
+    width:100%; padding:12px 14px; border:1px solid rgba(20,19,16,0.2); background:#fff;
+    font-family:'Inter',sans-serif; font-size:14px; border-radius:2px; color:var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--rust); outline-offset:1px; border-color:var(--rust);}
+  textarea{resize:vertical; min-height:100px;}
+  .form-msg{font-size:13px; font-family:'IBM Plex Mono',monospace; margin-top:4px; min-height:18px;}
+  .form-msg.ok{color:#3f7d3f;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--asphalt); color:var(--limestone); padding:50px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; gap:30px; flex-wrap:wrap; padding-bottom:34px; border-bottom:1px solid var(--steel-line);}
+  .footer-links{display:flex; gap:30px; flex-wrap:wrap; list-style:none; font-size:14px;}
+  .footer-links a{text-decoration:none; color:var(--limestone);}
+  .footer-links a:hover{color:var(--amber);}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:22px; font-size:12px; color:var(--steel); font-family:'IBM Plex Mono',monospace; flex-wrap:wrap; gap:10px;}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">
+        <svg class="logo-mark" width="38" height="38" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,2 39,12 39,32 22,42 5,32 5,12" fill="none" stroke="var(--rust-light)" stroke-width="1.6"/>
+          <path d="M9,29 L18,29 L26,17 L35,17" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35" cy="17" r="2.4" fill="var(--amber)"/>
+        </svg>
+        <span class="logo-text">GD&amp;E<span>CONCRETE &amp; GRADING LLC</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonial">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:8188818930" class="nav-phone">☎ (818) 881-8930</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="contour-wrap">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+      <path d="M550,40 C420,10 300,90 320,180 C340,270 480,260 500,340 C520,420 380,440 360,520 C340,600 460,640 440,690"/>
+      <path d="M580,10 C450,-20 340,60 360,150 C380,240 520,230 540,310 C560,390 420,410 400,490 C380,570 500,610 480,660" class="acc"/>
+      <path d="M520,80 C400,50 300,120 320,200 C340,280 460,270 480,350 C500,430 370,450 350,530"/>
+      <path d="M500,150 C390,130 310,190 330,260 C350,330 450,320 470,390"/>
+      <path d="M470,220 C380,210 320,260 340,320"/>
+    </svg>
+  </div>
+
+  <div class="pour-anim" aria-hidden="true">
+    <svg viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg">
+      <line x1="6" y1="4" x2="112" y2="78" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"/>
+      <line class="pour-stream" x1="112" y1="78" x2="112" y2="168" stroke="var(--amber)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11"/>
+      <rect x="34" y="168" width="152" height="86" fill="none" stroke="var(--steel-line)" stroke-width="1"/>
+      <rect class="pour-fill" x="34" y="254" width="152" height="0" fill="var(--rust-light)"/>
+      <rect class="pour-screed" x="24" y="164" width="18" height="7" rx="1.5" fill="var(--amber)"/>
+      <text x="34" y="278" class="pour-label mono">SLAB — LEVEL &amp; FINISH</text>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="badge-row">
+      <span class="site-badge">Veteran-<b>Owned</b></span>
+      <span class="site-badge">First Responder-<b>Owned</b></span>
+      <span class="site-badge">Woodland, <b>AL</b></span>
+    </div>
+    <h1 class="reveal in">Your vision.<br><em>Our foundation.</em></h1>
+    <p class="lead">GD&amp;E Concrete &amp; Grading LLC builds the ground you build on — concrete, grading, excavation, and land clearing for Woodland and Northeast Alabama, handled by a veteran and first responder-owned crew.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Request a Free Quote</a>
+      <a href="tel:8188818930" class="btn btn-ghost">Call (818) 881-8930</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>Mon–Fri</b>8am – 5pm</div>
+      <div><b>Saturday</b>By appointment</div>
+      <div><b>Service Area</b>Woodland, AL 36280 &amp; surrounding</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>Four trades. One crew.</h2>
+      <p>From the first cut into raw land to the final finish on a concrete pour, GD&amp;E handles the full site — so you're not coordinating four different contractors.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <span class="service-num mono">01 / Concrete</span>
+        <h3>Concrete Solutions</h3>
+        <p>From foundations to decorative finishes, we deliver durable, high-quality concrete work for projects of any size — driveways, slabs, footings, and flatwork.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num mono">02 / Grading</span>
+        <h3>Expert Grading</h3>
+        <p>Precise site preparation is the difference between a build that lasts and one that doesn't. We level and prep your land for whatever comes next.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num mono">03 / Excavation</span>
+        <h3>Efficient Excavation</h3>
+        <p>Trenching, digging, and site clearing performed safely and efficiently, so your project stays on schedule and on budget.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num mono">04 / Clearing</span>
+        <h3>Land Clearing</h3>
+        <p>When it's time to clear the way for new construction, we do it with the utmost care for safety and the surrounding environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">Who we are</div>
+      <h2>Built by people who show up.</h2>
+      <p>GD&amp;E Concrete &amp; Grading LLC is a veteran and first responder-owned company dedicated to excellence in every project. That background shapes how we work — with discipline, accountability, and a straight answer when you ask us something.</p>
+      <p>We're committed to building strong foundations and lasting relationships, not just pouring concrete and moving on. Every job, from a single driveway to a full site prep, gets the same level of care.</p>
+      <div class="value-list">
+        <div><span class="dot"></span><div><b>Show up, do the job right</b><span>No shortcuts on grading or prep — it's the part nobody sees but everybody feels later.</span></div></div>
+        <div><span class="dot"></span><div><b>Straight communication</b><span>You'll know the timeline, the scope, and the cost before we break ground.</span></div></div>
+        <div><span class="dot"></span><div><b>One crew, full scope</b><span>Clearing, excavation, grading, and concrete — coordinated instead of contracted out piecemeal.</span></div></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:26px;">
+      <div class="stamp"><span>Veteran &amp;<br>First Responder<br>Owned</span></div>
+      <div class="badges-inline">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--steel);">
+          Serving <b style="color:var(--ink);">Woodland, AL</b> and Northeast Alabama out of zip <b style="color:var(--ink);">36280</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--amber);">How a project runs</div>
+      <h2>From first call to final walkthrough.</h2>
+      <p>Every project moves through the same four stages, so you always know what's next.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="process-row reveal">
+      <div class="process-step">
+        <span class="step-num mono">01</span>
+        <h3>Consult &amp; Site Walk</h3>
+        <p>We walk the property with you, talk through scope, and give you a clear, honest estimate.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num mono">02</span>
+        <h3>Clear &amp; Grade</h3>
+        <p>Land clearing and grading set a level, stable base — the part that determines everything after it.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num mono">03</span>
+        <h3>Excavate &amp; Build</h3>
+        <p>Trenching, excavation, and concrete work executed on schedule, with regular updates along the way.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num mono">04</span>
+        <h3>Final Walkthrough</h3>
+        <p>We walk the finished site with you and don't call it done until you're satisfied with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The work</div>
+      <h2>Recent site work</h2>
+      <p>This section is set up as a photo gallery template — drop in real jobsite photos here to replace these placeholders.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-tile g1"><span>Grading &amp; site prep</span></div>
+      <div class="g-tile g2"><span>Land clearing</span></div>
+      <div class="g-tile g3"><span>Excavation</span></div>
+      <div class="g-tile g4"><span>Concrete pour</span></div>
+    </div>
+    <p class="gallery-note">// Placeholder tiles — swap for real project photography.</p>
+  </div>
+</section>
+
+<section class="testimonial" id="testimonial">
+  <div class="wrap reveal">
+    <span class="quote-mark">"</span>
+    <blockquote>You trust us to protect you while you sleep, so trust us with your projects. GD&amp;E Concrete &amp; Grading LLC delivered exceptional results and truly stands by their veteran and first responder values.</blockquote>
+    <cite>— Client Testimonial</cite>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Get in touch</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);">Let's talk about your site.</h2>
+      <p style="color:var(--steel); margin-top:14px; max-width:440px;">Call, email, or send the form and we'll get back to you about your project.</p>
+      <div class="info-list">
+        <div class="info-row"><span class="k">Phone</span><span class="v"><a href="tel:8188818930">(818) 881-8930</a></span></div>
+        <div class="info-row"><span class="k">Email</span><span class="v"><a href="mailto:gdeconstruction002@gmail.com">gdeconstruction002@gmail.com</a></span></div>
+        <div class="info-row"><span class="k">Location</span><span class="v">Woodland, AL 36280</span></div>
+        <div class="info-row"><span class="k">Hours</span><span class="v">Mon–Fri 8am–5pm · Sat by appointment · Sun closed</span></div>
+      </div>
+      <div class="social-row">
+        <a href="https://instagram.com/gde_concret_grading1" target="_blank" rel="noopener" title="Instagram">IG</a>
+        <a href="https://facebook.com/GD&E Concrete & Grading" target="_blank" rel="noopener" title="Facebook">FB</a>
+        <a href="https://tiktok.com/@gde0361" target="_blank" rel="noopener" title="TikTok">TT</a>
+      </div>
+    </div>
+
+    <form id="quoteForm">
+      <div class="form-row">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+      </div>
+      <div>
+        <label for="service">Service needed</label>
+        <select id="service" name="service">
+          <option>Concrete</option>
+          <option>Grading</option>
+          <option>Excavation</option>
+          <option>Land Clearing</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div>
+        <label for="details">Tell us about the project</label>
+        <textarea id="details" name="details" placeholder="Location, size, timeline..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark" style="justify-self:start;">Send Request</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="logo">
+        <svg class="logo-mark" width="38" height="38" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,2 39,12 39,32 22,42 5,32 5,12" fill="none" stroke="var(--rust-light)" stroke-width="1.6"/>
+          <path d="M9,29 L18,29 L26,17 L35,17" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35" cy="17" r="2.4" fill="var(--amber)"/>
+        </svg>
+        <span class="logo-text">GD&amp;E<span>CONCRETE &amp; GRADING LLC</span></span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> GD&amp;E Concrete &amp; Grading LLC — Woodland, AL</span>
+      <span>Veteran &amp; First Responder Owned</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const form = document.getElementById('quoteForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const details = document.getElementById('details').value.trim();
+    if(!name || !phone){
+      msg.textContent = 'Please enter your name and phone number.';
+      msg.classList.remove('ok');
+      return;
+    }
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${details}`
+    );
+    window.location.href = `mailto:gdeconstruction002@gmail.com?subject=Quote Request from ${encodeURIComponent(name)}&body=${body}`;
+    msg.textContent = 'Opening your email app to send this request…';
+    msg.classList.add('ok');
+  });
+</script>
+</body>
+</html>
